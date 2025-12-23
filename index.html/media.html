@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多媒體展示</title>
+    <style>
+        /* ===== 全域設定 ===== */
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            color: white;
+            font-family: "Microsoft JhengHei", sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* ===== 導覽列 ===== */
+        nav {
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 15px 20px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        nav ul li a:hover {
+            color: yellow;
+        }
+
+        /* ===== 背景影片區 ===== */
+        .video-background {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .video-background video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* 自動裁切影片填滿畫面 */
+            z-index: -1; /* 在背景 */
+        }
+
+        /* ===== 文字覆蓋在影片上 ===== */
+        .overlay-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            text-shadow: 2px 2px 6px black;
+        }
+
+        .overlay-text h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .overlay-text h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .overlay-text h3 {
+            font-size: 22px;
+        }
+
+        /* ===== 音樂播放器區塊 ===== */
+        .media-section {
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 20px;
+        }
+
+        audio {
+            width: 80%;
+            max-width: 600px;
+            margin-top: 30px;
+        }
+
+        /* 手機版調整 */
+        @media (max-width: 600px) {
+            .overlay-text h1 { font-size: 32px; }
+            .overlay-text h2 { font-size: 22px; }
+            .overlay-text h3 { font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 導覽列 -->
+    <nav>
+        <div class="logo">我的網站</div>
+        <ul>
+            <li><a href="index.html">首頁</a></li>
+            <li><a href="media.html">多媒體</a></li>
+            <li><a href="#contact">聯絡</a></li>
+        </ul>
+    </nav>
+
+    <!-- 背景影片區 -->
+    <div class="video-background">
+        <video autoplay muted loop playsinline>
+            <source src="your-video.mp4" type="video/mp4">
+            您的瀏覽器不支援影片播放。
+        </video>
+
+        <div class="overlay-text">
+            <h1>感受生活的美好</h1>
+            <h2>用心聆聽世界的聲音</h2>
+            <h3>讓音樂與影像說故事</h3>
+        </div>
+    </div>
+
+    <!-- 音樂播放區 -->
+    <div class="media-section">
+        <h2>背景音樂</h2>
+        <audio controls>
+            <source src="your-music.mp3" type="audio/mpeg">
+            您的瀏覽器不支援音樂播放。
+        </audio>
+    </div>
+
+</body>
+</html>
